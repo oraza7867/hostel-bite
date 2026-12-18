@@ -262,15 +262,7 @@ function syncRow(item) {
   row.querySelector('output').textContent = n;
 }
 
-$('#list').onclick = e => {
-  const btn = e.target.closest('[data-do]'); if (!btn) return;
-  const row = btn.closest('.item'), id = row.dataset.id;
-  cart[id] = Math.max(0, (cart[id] || 0) + (btn.dataset.do === 'inc' ? 1 : -1));
-  if (!cart[id]) delete cart[id];
-  syncRow(MENU.find(m => m.id === id));
-  row.querySelector(cart[id] ? '.step [data-do="inc"]' : '.add').focus();
-  renderCart();
-};
+
 
 /* Order summary + WhatsApp message */
 function renderCart() {
